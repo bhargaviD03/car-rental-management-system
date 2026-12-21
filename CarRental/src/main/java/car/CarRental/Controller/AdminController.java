@@ -32,4 +32,13 @@ public class AdminController {
     }
 
 
+    @PostMapping("/login")
+    public String loginApi(@RequestBody AdminDto Dto){
+        boolean result = Service.LoginLogic(Dto);
+        if(result){
+            return "Login successful";
+        }else{
+            return "Login failed";
+        }
+    }
 }

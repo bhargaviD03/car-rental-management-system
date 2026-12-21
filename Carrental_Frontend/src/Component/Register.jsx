@@ -2,13 +2,14 @@ import React from 'react'
 import './Register.css'
 import {useState} from 'react'
 import axios from 'axios'
-
+import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 export default function Register() {
 
     const [adminid, setAdminid] = useState('');
     const [role, setRole] = useState('');
     const [password, setPassword] = useState('');
-
+    const navigate = useNavigate();
    
 const registerhandle = async (e) => {
     e.preventDefault();
@@ -23,6 +24,7 @@ const registerhandle = async (e) => {
         const response = await axios.post("http://localhost:8080/admin/register",data);
         console.log("Response:", response.data);
         alert(response.data);
+        navigate("/");
     } catch (error) {
         console.error("Registration error:", error);
         alert("Error registering admin. Please try again.");
@@ -46,7 +48,10 @@ const registerhandle = async (e) => {
                 <label htmlFor='password'>Password</label>
                 <input type='password' id='password' name='password' placeholder='Enter your password'  onChange={(e) => setPassword(e.target.value)} />
             </div>
-            <button type='submit'>Register</button>
+            <button type='submit' >Register</button>
+            <p>Already have an account?
+            <Link to="/"> Login here</Link>
+            </p>
         </form>
       
     </div>

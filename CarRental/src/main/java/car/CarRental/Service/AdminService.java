@@ -6,6 +6,8 @@ import car.CarRental.Repository.AdminRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class AdminService {
 
@@ -17,5 +19,10 @@ public class AdminService {
         AdminEntity data = new AdminEntity(Dto.getAdminid(), Dto.getRole(), Dto.getPassword());
         Repository.save(data);
         return "Data stored Successfully";
+    }
+
+    public boolean LoginLogic(AdminDto Dto){
+        Optional<AdminEntity> check = Repository.findByAdminidAndPassword(Dto.getAdminid(), Dto.getPassword());
+        return check.isPresent();
     }
 }

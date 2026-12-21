@@ -10,4 +10,7 @@ import java.util.Optional;
 @Repository
 public interface AdminRepository extends JpaRepository<AdminEntity,Integer> {
     Optional<AdminEntity> findByadminid(String adminid);
+
+    Optional<AdminEntity> findByAdminidAndPassword(String adminid,String password);
+
 }

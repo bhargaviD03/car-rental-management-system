@@ -8,4 +8,5 @@ import java.util.List;
 public interface CarrentalService {
     public CarrentalEntity AddCustomerLogic(CarrentalDto Dto);
     public List<CarrentalDto> DisplayLogic();
+    public String UpdateDetails(CarrentalDto Dto);
 }

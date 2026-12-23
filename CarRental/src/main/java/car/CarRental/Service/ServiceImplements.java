@@ -49,6 +49,23 @@ public class ServiceImplements implements CarrentalService {
         }
         return transfer;
     }
-    
+    public String UpdateDetails(CarrentalDto Dto){
+        Optional<CarrentalEntity> check = Repository.findByCarrentalid(Dto.getCarrentalid());
+        if(check.isPresent()){
+            CarrentalEntity update = check.get();
+            update.setCarname(Dto.getCarname());
+            update.setSeatsize(Dto.getSeatsize());
+            update.setPhoneno(Dto.getPhoneno());
+            update.setLocation(Dto.getLocation());
+            update.setConsumername(Dto.getConsumername());
+            update.setCarrentalprice(Dto.getCarrentalprice());
+            update.setDistance(Dto.getDistance());
+            update.setPersonalid(Dto.getPersonalid());
+            Repository.save(update);
+            return "Data is Updated";
+        }else{
+            return "This id "+Dto.getCarrentalid() + "not present in the table";
+        }
+    }
 
 }
